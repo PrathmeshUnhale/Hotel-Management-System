@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.hotelmanagement">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- Permission for Android 13+ media sharing -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    
+    <!-- Permission for printer discovery -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <!-- For Android 10+ we should not need MANAGE_EXTERNAL_STORAGE since we're using app-specific storage -->
+    <!-- Only request this permission when absolutely necessary and targeting a specific use case -->
+    <!-- <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" 
+        tools:ignore="ScopedStorage" /> -->
+
+    <application
+        android:name=".HotelApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@style/Theme.HotelManagement"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="31">
+
+        <!-- Service Registration -->
+        <service
+            android:name=".services.BackgroundBookingService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- SplashActivity - New launcher activity -->
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HotelManagement.SplashScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activities.UserSelectionActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HotelManagement.NoActionBar">
+        </activity>
+
+        <activity
+            android:name=".activities.LauncherActivity"
+            android:exported="false"
+            android:theme="@style/Theme.HotelManagement.NoActionBar">
+        </activity>
+
+        <activity
+            android:name=".activities.AdminLoginActivity"
+            android:exported="false"
+            android:label="Admin Authentication"
+            android:parentActivityName=".activities.MainNavigationActivity"/>
+
+        <activity
+            android:name=".activities.StaffLoginActivity"
+            android:exported="false"
+            android:label="Staff Login"
+            android:parentActivityName=".activities.UserSelectionActivity"/>
+
+        <activity
+            android:name=".activities.AdminRoomBookingActivity"
+            android:exported="false"
+            android:label="Admin Room Booking"
+            android:parentActivityName=".activities.RoomManagementActivity"/>
+
+        <activity
+            android:name=".activities.MainNavigationActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HotelManagement.NoActionBar"/>
+
+        <activity
+            android:name=".activities.LeaveApplicationActivity"
+            android:exported="false"
+            android:label="Leave Application"
+            android:parentActivityName=".activities.MainNavigationActivity"/>
+
+        <activity
+            android:name=".activities.DashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.HotelManagement.NoActionBar"
+            android:launchMode="singleTop"/>
+
+        <activity
+            android:name=".activities.FoodManagementActivity"
+            android:exported="false"
+            android:label="Food Management"
+            android:parentActivityName=".activities.DashboardActivity"/>
+
+        <activity
+            android:name=".activities.ProcessFoodPaymentActivity"
+            android:exported="false"
+            android:label="Process Food Payment"
+            android:parentActivityName=".activities.FoodManagementActivity"/>
+
+        <activity
+            android:name=".activities.MenuManagementActivity"
+            android:exported="false"
+            android:label="Menu Management"
+            android:parentActivityName=".activities.DashboardActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activities.DashboardActivity" />
+        </activity>
+
+        <activity
+            android:name=".activities.StaffNotificationsActivity"
+            android:exported="false"
+            android:label="Staff Notifications"
+            android:parentActivityName=".activities.MainNavigationActivity"/>
+
+        <activity
+            android:name=".activities.FinanceItemsActivity"
+            android:exported="false"
+            android:label="Financial Records"
+            android:theme="@style/Theme.HotelManagement.NoActionBar"
+            android:parentActivityName=".activities.DashboardActivity"/>
+
+        <activity
+            android:name=".activities.ViewReservation"
+            android:exported="false"
+            android:label="View Reservations"
+            android:parentActivityName=".activities.DashboardActivity"/>
+
+        <activity
+            android:name=".activities.RoomManagementActivity"
+            android:exported="false"
+            android:label="Room Management"
+            android:parentActivityName=".activities.DashboardActivity"/>
+            
+        <activity
+            android:name=".activities.RoomBookingActivity"
+            android:exported="false"
+            android:label="Book Room"
+            android:parentActivityName=".activities.RoomManagementActivity"/>
+
+        <activity
+            android:name=".activities.RoomReservation"
+            android:exported="false"
+            android:label="Room Reservation"
+            android:parentActivityName=".activities.DashboardActivity"/>
+
+        <activity
+            android:name=".StaffManagementActivity"
+            android:exported="false"
+            android:label="Staff Management"
+            android:parentActivityName=".activities.DashboardActivity"/>
+            
+        <activity
+            android:name=".activities.StaffAttendanceActivity"
+            android:exported="false"
+            android:label="Staff Attendance"
+            android:parentActivityName=".activities.DashboardActivity"/>
+            
+        <activity
+            android:name=".activities.DynamicTable"
+            android:exported="false"
+            android:label="Table Orders"
+            android:parentActivityName=".activities.KitchenActivity"/>
+
+        <activity
+            android:name=".activities.DashboardMenuActivity"
+            android:exported="false"
+            android:label="@string/menu_management"
+            android:parentActivityName=".activities.DashboardActivity"/>
+
+        <activity
+            android:name=".activities.KitchenActivity"
+            android:exported="false"
+            android:label="Kitchen Orders"
+            android:parentActivityName=".activities.DashboardActivity"/>
+
+        <!-- Add the RoomCheckoutActivity -->
+        <activity
+            android:name=".activities.RoomCheckoutActivity"
+            android:exported="false"
+            android:label="Room Checkout"
+            android:parentActivityName=".activities.RoomManagementActivity"/>
+
+        <!-- PrintJobActivity for handling printing of invoices -->
+      q
+
+        <!-- FileProvider for sharing PDFs and other files -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".activities.PdfViewerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize"
+            android:theme="@style/Theme.AppCompat.Light.DarkActionBar" />
+
+        <!-- Temporarily commented out to prevent crashes
+        <activity
+            android:name=".activities.AllBillsActivity"
+            android:exported="false"
+            android:label="All Bills"
+            android:parentActivityName=".activities.DashboardActivity"/>
+        -->
+
+        <activity
+            android:name=".activities.FinanceDashboardActivity"
+            android:exported="false"
+            android:label="Finance Dashboard"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.HotelManagement.NoActionBar"
+            android:parentActivityName=".activities.DashboardActivity" />
+
+        <activity
+            android:name=".activities.BillManagementActivity"
+            android:exported="false"
+            android:label="Bill Management"
+            android:parentActivityName=".activities.FinanceDashboardActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activities.FinanceDashboardActivity" />
+        </activity>
+
+        <activity
+            android:name=".activities.RoomBillingActivity"
+            android:exported="false"
+            android:label="Room Billing"
+            android:parentActivityName=".activities.FinanceDashboardActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activities.FinanceDashboardActivity" />
+        </activity>
+
+        <activity
+            android:name=".activities.TestFoodImagesActivity"
+            android:exported="false"
+            android:label="Test Food Images"
+            android:parentActivityName=".activities.MenuManagementActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activities.MenuManagementActivity" />
+        </activity>
+
+        <activity
+            android:name=".activities.MonthlyAttendanceActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.DashboardActivity" />
+
+        <!-- Add the StaffAttendanceDetailActivity -->
+        <activity
+            android:name=".activities.StaffAttendanceDetailActivity"
+            android:exported="false"
+            android:label="Staff Attendance Details"
+            android:parentActivityName=".activities.MonthlyAttendanceActivity"/>
+
+    </application>
+
+</manifest>

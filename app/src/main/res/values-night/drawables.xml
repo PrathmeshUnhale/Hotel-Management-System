@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="reservation_card_background">@drawable/reservation_card_background_dark</drawable>
+    <drawable name="hotel_background">@drawable/hotel_background_dark</drawable>
+</resources> 

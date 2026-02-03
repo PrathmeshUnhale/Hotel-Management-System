@@ -1,0 +1,542 @@
+package com.example.hotelmanagement.database;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
+
+import com.example.hotelmanagement.models.FoodOrderModel;
+import com.google.firebase.Timestamp;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * SQLite Database Helper for Food Order Management
+ * This class handles storing and retrieving food orders in local SQLite storage
+ */
+public class FoodOrderDBHelper extends SQLiteOpenHelper {
+    private static final String TAG = "FoodOrderDBHelper";
+    
+    // Database Info
+    private static final String DATABASE_NAME = "food_orders.db";
+    private static final int DATABASE_VERSION = 1;
+    
+    // Table Names
+    private static final String TABLE_ORDERS = "food_orders";
+    
+    // Food Order Columns
+    private static final String KEY_ORDER_ID = "order_id";
+    private static final String KEY_TABLE_NUMBER = "table_number";
+    private static final String KEY_ROOM_NUMBER = "room_number";
+    private static final String KEY_CUSTOMER_NAME = "customer_name";
+    private static final String KEY_ITEMS = "items"; // JSON string of items
+    private static final String KEY_STATUS = "status";
+    private static final String KEY_TOTAL_AMOUNT = "total_amount";
+    private static final String KEY_TIMESTAMP = "timestamp";
+    private static final String KEY_NOTES = "notes";
+    private static final String KEY_PAYMENT_MODE = "payment_mode";
+    
+    // Singleton instance
+    private static FoodOrderDBHelper sInstance;
+    
+    // Get singleton instance
+    public static synchronized FoodOrderDBHelper getInstance(Context context) {
+        if (sInstance == null) {
+            sInstance = new FoodOrderDBHelper(context.getApplicationContext());
+        }
+        return sInstance;
+    }
+    
+    private FoodOrderDBHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+    
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Create food_orders table
+        String CREATE_ORDERS_TABLE = "CREATE TABLE " + TABLE_ORDERS + "("
+                + KEY_ORDER_ID + " TEXT PRIMARY KEY,"
+                + KEY_TABLE_NUMBER + " TEXT,"
+                + KEY_ROOM_NUMBER + " TEXT,"
+                + KEY_CUSTOMER_NAME + " TEXT,"
+                + KEY_ITEMS + " TEXT," // JSON string of order items
+                + KEY_STATUS + " TEXT,"
+                + KEY_TOTAL_AMOUNT + " REAL,"
+                + KEY_TIMESTAMP + " INTEGER,"
+                + KEY_NOTES + " TEXT,"
+                + KEY_PAYMENT_MODE + " TEXT"
+                + ")";
+        
+        db.execSQL(CREATE_ORDERS_TABLE);
+        Log.d(TAG, "Created food orders database table");
+    }
+    
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (oldVersion != newVersion) {
+            // Drop older table if it exists
+            db.execSQL("DROP TABLE IF EXISTS " + TABLE_ORDERS);
+            
+            // Recreate database
+            onCreate(db);
+        }
+    }
+    
+    /**
+     * Create a new food order
+     * @param order The order to save
+     * @return The order ID
+     */
+    public String createOrder(FoodOrderModel order) {
+        SQLiteDatabase db = getWritableDatabase();
+        
+        try {
+            // Generate a unique ID if not already set
+            if (order.getOrderId() == null || order.getOrderId().isEmpty()) {
+                order.setOrderId(UUID.randomUUID().toString());
+            }
+            
+            ContentValues values = new ContentValues();
+            values.put(KEY_ORDER_ID, order.getOrderId());
+            values.put(KEY_TABLE_NUMBER, order.getTableNumber());
+            values.put(KEY_ROOM_NUMBER, order.getRoomNumber());
+            values.put(KEY_CUSTOMER_NAME, order.getCustomerName());
+            
+            // Convert order items to JSON string
+            JSONArray itemsArray = new JSONArray();
+            if (order.getItems() != null) {
+                for (Map<String, Object> item : order.getItems()) {
+                    JSONObject itemObj = new JSONObject();
+                    for (Map.Entry<String, Object> entry : item.entrySet()) {
+                        itemObj.put(entry.getKey(), entry.getValue());
+                    }
+                    itemsArray.put(itemObj);
+                }
+            }
+            values.put(KEY_ITEMS, itemsArray.toString());
+            
+            values.put(KEY_STATUS, order.getStatus());
+            values.put(KEY_TOTAL_AMOUNT, order.getTotalAmount());
+            values.put(KEY_TIMESTAMP, System.currentTimeMillis());
+            values.put(KEY_NOTES, order.getNotes());
+            values.put(KEY_PAYMENT_MODE, order.getPaymentMode());
+            
+            // Insert the new order
+            db.insert(TABLE_ORDERS, null, values);
+            
+            // Update table/room status
+            Context context = getContext();
+            
+            // Update table status if applicable
+            if (order.getTableNumber() != null && !order.getTableNumber().isEmpty()) {
+                TableStatusDBHelper tableHelper = TableStatusDBHelper.getInstance(context);
+                tableHelper.updateTableStatus(order.getTableNumber(), true, order.getOrderId());
+            }
+            
+            // Update room status if applicable
+            if (order.getRoomNumber() != null && !order.getRoomNumber().isEmpty()) {
+                RoomStatusDBHelper roomHelper = RoomStatusDBHelper.getInstance(context);
+                roomHelper.updateRoomStatus(order.getRoomNumber(), true, order.getOrderId());
+            }
+            
+            return order.getOrderId();
+        } catch (Exception e) {
+            Log.e(TAG, "Error creating order", e);
+            return null;
+        }
+    }
+    
+    /**
+     * Update an existing food order
+     * @param order The order to update
+     * @return success or failure
+     */
+    public boolean updateOrder(FoodOrderModel order) {
+        SQLiteDatabase db = getWritableDatabase();
+        
+        try {
+            ContentValues values = new ContentValues();
+            
+            if (order.getTableNumber() != null) {
+                values.put(KEY_TABLE_NUMBER, order.getTableNumber());
+            }
+            if (order.getRoomNumber() != null) {
+                values.put(KEY_ROOM_NUMBER, order.getRoomNumber());
+            }
+            if (order.getCustomerName() != null) {
+                values.put(KEY_CUSTOMER_NAME, order.getCustomerName());
+            }
+            
+            // Convert order items to JSON string if items were updated
+            if (order.getItems() != null) {
+                JSONArray itemsArray = new JSONArray();
+                for (Map<String, Object> item : order.getItems()) {
+                    JSONObject itemObj = new JSONObject();
+                    for (Map.Entry<String, Object> entry : item.entrySet()) {
+                        itemObj.put(entry.getKey(), entry.getValue());
+                    }
+                    itemsArray.put(itemObj);
+                }
+                values.put(KEY_ITEMS, itemsArray.toString());
+            }
+            
+            if (order.getStatus() != null) {
+                values.put(KEY_STATUS, order.getStatus());
+                
+                // If order is completed, clear the table/room status
+                if ("COMPLETED".equals(order.getStatus())) {
+                    Context context = getContext();
+                    
+                    TableStatusDBHelper tableHelper = TableStatusDBHelper.getInstance(context);
+                    tableHelper.clearTableStatusForOrder(order.getOrderId());
+                    
+                    RoomStatusDBHelper roomHelper = RoomStatusDBHelper.getInstance(context);
+                    roomHelper.clearRoomStatusForOrder(order.getOrderId());
+                }
+            }
+            
+            if (order.getTotalAmount() > 0) {
+                values.put(KEY_TOTAL_AMOUNT, order.getTotalAmount());
+            }
+            
+            if (order.getNotes() != null) {
+                values.put(KEY_NOTES, order.getNotes());
+            }
+            
+            if (order.getPaymentMode() != null) {
+                values.put(KEY_PAYMENT_MODE, order.getPaymentMode());
+            }
+            
+            // Update the order
+            int rows = db.update(TABLE_ORDERS, values, KEY_ORDER_ID + "=?", 
+                    new String[]{order.getOrderId()});
+            
+            return rows > 0;
+        } catch (Exception e) {
+            Log.e(TAG, "Error updating order", e);
+            return false;
+        }
+    }
+    
+    /**
+     * Update the status of an order
+     * @param orderId The order ID
+     * @param newStatus The new status
+     * @return success or failure
+     */
+    public boolean updateOrderStatus(String orderId, String newStatus) {
+        SQLiteDatabase db = getWritableDatabase();
+        Context context = getContext();
+        
+        try {
+            ContentValues values = new ContentValues();
+            values.put(KEY_STATUS, newStatus);
+            
+            // Update the order status
+            int rows = db.update(TABLE_ORDERS, values, KEY_ORDER_ID + "=?", 
+                    new String[]{orderId});
+            
+            // If order is completed, clear the table/room status
+            if ("COMPLETED".equals(newStatus)) {
+                TableStatusDBHelper tableHelper = TableStatusDBHelper.getInstance(context);
+                tableHelper.clearTableStatusForOrder(orderId);
+                
+                RoomStatusDBHelper roomHelper = RoomStatusDBHelper.getInstance(context);
+                roomHelper.clearRoomStatusForOrder(orderId);
+            }
+            
+            return rows > 0;
+        } catch (Exception e) {
+            Log.e(TAG, "Error updating order status", e);
+            return false;
+        }
+    }
+    
+    /**
+     * Get all orders with a specific status
+     * @param status The status to filter by (can be null for all orders)
+     * @return List of orders
+     */
+    public List<FoodOrderModel> getOrdersByStatus(String status) {
+        List<FoodOrderModel> orders = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        
+        try {
+            Cursor cursor;
+            if (status != null && !status.isEmpty()) {
+                cursor = db.query(TABLE_ORDERS, null, KEY_STATUS + "=?", 
+                        new String[]{status}, null, null, KEY_TIMESTAMP + " DESC");
+            } else {
+                cursor = db.query(TABLE_ORDERS, null, null, null, null, null, 
+                        KEY_TIMESTAMP + " DESC");
+            }
+            
+            if (cursor != null && cursor.moveToFirst()) {
+                int orderIdIndex = cursor.getColumnIndex(KEY_ORDER_ID);
+                int tableNumberIndex = cursor.getColumnIndex(KEY_TABLE_NUMBER);
+                int roomNumberIndex = cursor.getColumnIndex(KEY_ROOM_NUMBER);
+                int customerNameIndex = cursor.getColumnIndex(KEY_CUSTOMER_NAME);
+                int itemsIndex = cursor.getColumnIndex(KEY_ITEMS);
+                int statusIndex = cursor.getColumnIndex(KEY_STATUS);
+                int totalAmountIndex = cursor.getColumnIndex(KEY_TOTAL_AMOUNT);
+                int timestampIndex = cursor.getColumnIndex(KEY_TIMESTAMP);
+                int notesIndex = cursor.getColumnIndex(KEY_NOTES);
+                int paymentModeIndex = cursor.getColumnIndex(KEY_PAYMENT_MODE);
+                
+                do {
+                    FoodOrderModel order = new FoodOrderModel();
+                    order.setOrderId(cursor.getString(orderIdIndex));
+                    order.setTableNumber(cursor.getString(tableNumberIndex));
+                    order.setRoomNumber(cursor.getString(roomNumberIndex));
+                    order.setCustomerName(cursor.getString(customerNameIndex));
+                    
+                    // Parse JSON items
+                    String itemsJson = cursor.getString(itemsIndex);
+                    if (itemsJson != null && !itemsJson.isEmpty()) {
+                        try {
+                            JSONArray itemsArray = new JSONArray(itemsJson);
+                            List<Map<String, Object>> items = new ArrayList<>();
+                            
+                            for (int i = 0; i < itemsArray.length(); i++) {
+                                JSONObject itemObj = itemsArray.getJSONObject(i);
+                                Map<String, Object> item = new HashMap<>();
+                                
+                                // Get all keys and store in the map
+                                for (int j = 0; j < itemObj.names().length(); j++) {
+                                    String key = itemObj.names().getString(j);
+                                    item.put(key, itemObj.get(key));
+                                }
+                                
+                                items.add(item);
+                            }
+                            
+                            order.setItems(items);
+                        } catch (JSONException e) {
+                            Log.e(TAG, "Error parsing order items JSON", e);
+                        }
+                    }
+                    
+                    order.setStatus(cursor.getString(statusIndex));
+                    order.setTotalAmount(cursor.getDouble(totalAmountIndex));
+                    order.setTimestamp(cursor.getLong(timestampIndex));
+                    order.setNotes(cursor.getString(notesIndex));
+                    order.setPaymentMode(cursor.getString(paymentModeIndex));
+                    
+                    orders.add(order);
+                } while (cursor.moveToNext());
+                
+                cursor.close();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error getting orders by status", e);
+        }
+        
+        return orders;
+    }
+    
+    /**
+     * Get a specific order by ID
+     * @param orderId The order ID
+     * @return The order, or null if not found
+     */
+    public FoodOrderModel getOrderById(String orderId) {
+        SQLiteDatabase db = getReadableDatabase();
+        
+        try {
+            Cursor cursor = db.query(TABLE_ORDERS, null, KEY_ORDER_ID + "=?", 
+                    new String[]{orderId}, null, null, null);
+            
+            FoodOrderModel order = null;
+            
+            if (cursor != null && cursor.moveToFirst()) {
+                int tableNumberIndex = cursor.getColumnIndex(KEY_TABLE_NUMBER);
+                int roomNumberIndex = cursor.getColumnIndex(KEY_ROOM_NUMBER);
+                int customerNameIndex = cursor.getColumnIndex(KEY_CUSTOMER_NAME);
+                int itemsIndex = cursor.getColumnIndex(KEY_ITEMS);
+                int statusIndex = cursor.getColumnIndex(KEY_STATUS);
+                int totalAmountIndex = cursor.getColumnIndex(KEY_TOTAL_AMOUNT);
+                int timestampIndex = cursor.getColumnIndex(KEY_TIMESTAMP);
+                int notesIndex = cursor.getColumnIndex(KEY_NOTES);
+                int paymentModeIndex = cursor.getColumnIndex(KEY_PAYMENT_MODE);
+                
+                order = new FoodOrderModel();
+                order.setOrderId(orderId);
+                order.setTableNumber(cursor.getString(tableNumberIndex));
+                order.setRoomNumber(cursor.getString(roomNumberIndex));
+                order.setCustomerName(cursor.getString(customerNameIndex));
+                
+                // Parse JSON items
+                String itemsJson = cursor.getString(itemsIndex);
+                if (itemsJson != null && !itemsJson.isEmpty()) {
+                    try {
+                        JSONArray itemsArray = new JSONArray(itemsJson);
+                        List<Map<String, Object>> items = new ArrayList<>();
+                        
+                        for (int i = 0; i < itemsArray.length(); i++) {
+                            JSONObject itemObj = itemsArray.getJSONObject(i);
+                            Map<String, Object> item = new HashMap<>();
+                            
+                            // Get all keys and store in the map
+                            for (int j = 0; j < itemObj.names().length(); j++) {
+                                String key = itemObj.names().getString(j);
+                                item.put(key, itemObj.get(key));
+                            }
+                            
+                            items.add(item);
+                        }
+                        
+                        order.setItems(items);
+                    } catch (JSONException e) {
+                        Log.e(TAG, "Error parsing order items JSON", e);
+                    }
+                }
+                
+                order.setStatus(cursor.getString(statusIndex));
+                order.setTotalAmount(cursor.getDouble(totalAmountIndex));
+                order.setTimestamp(cursor.getLong(timestampIndex));
+                order.setNotes(cursor.getString(notesIndex));
+                order.setPaymentMode(cursor.getString(paymentModeIndex));
+                
+                cursor.close();
+            }
+            
+            return order;
+        } catch (Exception e) {
+            Log.e(TAG, "Error getting order by ID", e);
+            return null;
+        }
+    }
+    
+    /**
+     * Get all orders
+     * @return List of all orders
+     */
+    public List<FoodOrderModel> getAllOrders() {
+        return getOrdersByStatus(null);
+    }
+    
+    /**
+     * Get ready and delivered orders for hospitality
+     * @return List of orders with READY or DELIVERED status
+     */
+    public List<FoodOrderModel> getHospitalityOrders() {
+        List<FoodOrderModel> orders = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        
+        try {
+            Cursor cursor = db.query(TABLE_ORDERS, null, 
+                    KEY_STATUS + "=? OR " + KEY_STATUS + "=?", 
+                    new String[]{"READY", "DELIVERED"}, null, null, 
+                    KEY_TIMESTAMP + " DESC");
+            
+            if (cursor != null && cursor.moveToFirst()) {
+                int orderIdIndex = cursor.getColumnIndex(KEY_ORDER_ID);
+                int tableNumberIndex = cursor.getColumnIndex(KEY_TABLE_NUMBER);
+                int roomNumberIndex = cursor.getColumnIndex(KEY_ROOM_NUMBER);
+                int customerNameIndex = cursor.getColumnIndex(KEY_CUSTOMER_NAME);
+                int itemsIndex = cursor.getColumnIndex(KEY_ITEMS);
+                int statusIndex = cursor.getColumnIndex(KEY_STATUS);
+                int totalAmountIndex = cursor.getColumnIndex(KEY_TOTAL_AMOUNT);
+                int timestampIndex = cursor.getColumnIndex(KEY_TIMESTAMP);
+                int notesIndex = cursor.getColumnIndex(KEY_NOTES);
+                int paymentModeIndex = cursor.getColumnIndex(KEY_PAYMENT_MODE);
+                
+                do {
+                    FoodOrderModel order = new FoodOrderModel();
+                    order.setOrderId(cursor.getString(orderIdIndex));
+                    order.setTableNumber(cursor.getString(tableNumberIndex));
+                    order.setRoomNumber(cursor.getString(roomNumberIndex));
+                    order.setCustomerName(cursor.getString(customerNameIndex));
+                    
+                    // Parse JSON items
+                    String itemsJson = cursor.getString(itemsIndex);
+                    if (itemsJson != null && !itemsJson.isEmpty()) {
+                        try {
+                            JSONArray itemsArray = new JSONArray(itemsJson);
+                            List<Map<String, Object>> items = new ArrayList<>();
+                            
+                            for (int i = 0; i < itemsArray.length(); i++) {
+                                JSONObject itemObj = itemsArray.getJSONObject(i);
+                                Map<String, Object> item = new HashMap<>();
+                                
+                                // Get all keys and store in the map
+                                for (int j = 0; j < itemObj.names().length(); j++) {
+                                    String key = itemObj.names().getString(j);
+                                    item.put(key, itemObj.get(key));
+                                }
+                                
+                                items.add(item);
+                            }
+                            
+                            order.setItems(items);
+                        } catch (JSONException e) {
+                            Log.e(TAG, "Error parsing order items JSON", e);
+                        }
+                    }
+                    
+                    order.setStatus(cursor.getString(statusIndex));
+                    order.setTotalAmount(cursor.getDouble(totalAmountIndex));
+                    order.setTimestamp(cursor.getLong(timestampIndex));
+                    order.setNotes(cursor.getString(notesIndex));
+                    order.setPaymentMode(cursor.getString(paymentModeIndex));
+                    
+                    orders.add(order);
+                } while (cursor.moveToNext());
+                
+                cursor.close();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error getting hospitality orders", e);
+        }
+        
+        return orders;
+    }
+    
+    /**
+     * Delete an order
+     * @param orderId The order ID to delete
+     * @return success or failure
+     */
+    public boolean deleteOrder(String orderId) {
+        SQLiteDatabase db = getWritableDatabase();
+        Context context = getContext();
+        
+        try {
+            // Clear the table/room status first
+            TableStatusDBHelper tableHelper = TableStatusDBHelper.getInstance(context);
+            tableHelper.clearTableStatusForOrder(orderId);
+            
+            RoomStatusDBHelper roomHelper = RoomStatusDBHelper.getInstance(context);
+            roomHelper.clearRoomStatusForOrder(orderId);
+            
+            // Delete the order
+            int rows = db.delete(TABLE_ORDERS, KEY_ORDER_ID + "=?", 
+                    new String[]{orderId});
+            
+            return rows > 0;
+        } catch (Exception e) {
+            Log.e(TAG, "Error deleting order", e);
+            return false;
+        }
+    }
+    
+    /**
+     * Get context from SQLiteOpenHelper
+     */
+    private Context getContext() {
+        return super.getWritableDatabase().getContext();
+    }
+} 
+} 

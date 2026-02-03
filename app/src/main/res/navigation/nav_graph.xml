@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_menu">
+
+    <fragment
+        android:id="@+id/nav_menu"
+        android:name="com.example.hotelmanagement.fragments.MenuFragment"
+        android:label="Menu" />
+
+    <fragment
+        android:id="@+id/nav_admin"
+        android:name="com.example.hotelmanagement.fragments.AdminFragment"
+        android:label="Admin">
+        <action
+            android:id="@+id/action_nav_admin_to_userManagementFragment"
+            app:destination="@id/userManagementFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_staff"
+        android:name="com.example.hotelmanagement.fragments.StaffFragment"
+        android:label="Staff">
+        <action
+            android:id="@+id/action_nav_staff_to_leaveStatusFragment"
+            app:destination="@id/leaveStatusFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        <action
+            android:id="@+id/action_nav_staff_to_hospitalityStaffFragment"
+            app:destination="@id/kitchenStaffFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_kitchen"
+        android:name="com.example.hotelmanagement.fragments.KitchenFragment"
+        android:label="Kitchen Management">
+        <action
+            android:id="@+id/action_nav_kitchen_to_kitchenStaffFragment"
+            app:destination="@id/kitchenStaffFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        <action
+            android:id="@+id/action_nav_kitchen_to_hospitalityStaffFragment"
+            app:destination="@id/hospitalityStaffFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/kitchenStaffFragment"
+        android:name="com.example.hotelmanagement.fragments.KitchenStaffFragment"
+        android:label="Kitchen Staff Orders" />
+
+    <fragment
+        android:id="@+id/leaveStatusFragment"
+        android:name="com.example.hotelmanagement.fragments.LeaveStatusFragment"
+        android:label="Leave Status" />
+
+    <fragment
+        android:id="@+id/hospitalityStaffFragment"
+        android:name="com.example.hotelmanagement.fragments.HospitalityStaffFragment"
+        android:label="Hospitality Staff" />
+        
+    <fragment
+        android:id="@+id/userManagementFragment"
+        android:name="com.example.hotelmanagement.fragments.UserManagementFragment"
+        android:label="User Management" />
+
+</navigation> 

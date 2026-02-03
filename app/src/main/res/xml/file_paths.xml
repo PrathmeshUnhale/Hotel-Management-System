@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- External files directory paths - this is where we're storing our PDFs -->
+    <external-files-path
+        name="my_images"
+        path="." />
+    <external-files-path
+        name="bills"
+        path="Documents/HotelManagementBills" />
+    <external-files-path
+        name="documents"
+        path="Documents" />
+        
+    <!-- External storage paths -->
+    <external-path
+        name="external_files"
+        path="." />
+    <external-path
+        name="external_documents"
+        path="Documents" />
+    <external-path
+        name="external_bills"
+        path="Documents/HotelManagementBills" />
+        
+    <!-- Cache paths -->
+    <cache-path
+        name="cache_images"
+        path="." />
+    <cache-path
+        name="cache_documents"
+        path="." />
+        
+    <!-- Files directory paths - for internal storage -->
+    <files-path
+        name="internal_files"
+        path="." />
+
+    <external-cache-path name="external_cache" path="." />
+    <cache-path name="internal_cache" path="." />
+    <files-path name="files" path="." />
+</paths> 

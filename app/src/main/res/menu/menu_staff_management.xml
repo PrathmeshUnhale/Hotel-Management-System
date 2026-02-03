@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_staff_list"
+        android:icon="@drawable/ic_staff_list"
+        android:title="Staff List" />
+    <item
+        android:id="@+id/nav_add_staff"
+        android:icon="@drawable/ic_add_staff"
+        android:title="Add Staff" />
+    <item
+        android:id="@+id/nav_attendance"
+        android:icon="@drawable/ic_attendance"
+        android:title="Attendance" />
+    <item
+        android:id="@+id/nav_leave_management"
+        android:icon="@drawable/ic_leave"
+        android:title="Leave" />
+    <item
+        android:id="@+id/nav_payroll"
+        android:icon="@drawable/ic_payroll"
+        android:title="Payroll" />
+</menu> 

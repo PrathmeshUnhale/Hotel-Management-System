@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "116783311679",
+    "firebase_url": "https://hotel-fbcec-default-rtdb.firebaseio.com",
+    "project_id": "hotel-fbcec",
+    "storage_bucket": "hotel-fbcec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:116783311679:android:85f831adb9c3f03897418a",
+        "android_client_info": {
+          "package_name": "com.example.hotelmanagement"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtf0OsyZG35HnDCs1ZLUU6S7eoqLva1yY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

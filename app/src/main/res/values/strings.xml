@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hotel Management</string>
+
+    <!-- Navigation Drawer -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <!-- Dashboard -->
+    <string name="total_rooms">Total Rooms</string>
+    <string name="occupied_rooms">Occupied</string>
+    <string name="available_rooms">Available</string>
+    <string name="room_occupancy">Room Occupancy</string>
+    <string name="today_activity">Today\'s Activity</string>
+    <string name="check_ins">Check-ins</string>
+    <string name="check_outs">Check-outs</string>
+
+    <!-- Menu Items -->
+    <string name="menu_rooms">Room Management</string>
+    <string name="menu_food">Food &amp; Inventory</string>
+    <string name="menu_staff">Staff Management</string>
+    <string name="menu_finance">Financial Overview</string>
+    <string name="menu_guests">Guest Insights</string>
+
+    <string name="no_rooms_available">No rooms available</string>
+    <string name="pull_to_refresh">Pull down to refresh</string>
+    <string name="empty_state_image">Empty state illustration</string>
+
+    <!-- Room Types -->
+    <string-array name="room_types">
+        <item>Single Room</item>
+        <item>Double Room</item>
+        <item>Deluxe Room</item>
+        <item>Suite</item>
+    </string-array>
+    
+    <!-- Theme Settings -->
+    <string name="theme_settings">Theme Settings</string>
+    <string name="system_default">System Default</string>
+    <string name="light_theme">Light Theme</string>
+    <string name="dark_theme">Dark Theme</string>
+    <string name="auto_time">Auto (Time of Day)</string>
+    <string name="theme_applied">Theme will be applied immediately</string>
+    <string name="apply">Apply</string>
+    <string name="cancel">Cancel</string>
+    
+    <!-- Room Reservation -->
+    <string name="room_reservation">Room Reservation</string>
+    <string name="guest_name">Guest Name</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="check_in_date">Check-in Date</string>
+    <string name="check_out_date">Check-out Date</string>
+    <string name="make_reservation">Make Reservation</string>
+    <string name="view_reservations">View Reservations</string>
+    <string name="room_reservations">Room Reservations</string>
+    <string name="search_reservations">Search reservations...</string>
+    
+    <!-- Language Settings -->
+    <string name="language_settings">Language Settings</string>
+    
+    <!-- Menu -->
+    <string name="menu_theme_settings">Theme Settings</string>
+    <string name="menu_language_settings">Language Settings</string>
+    <string name="menu_logout">Logout</string>
+    
+    <!-- Food Ordering -->
+    <string name="select_quantity">Select Quantity</string>
+    <string name="add_to_order">Add to Order</string>
+    <string name="your_cart">Your Cart</string>
+    <string name="total">Total</string>
+    <string name="clear_cart">Clear Cart</string>
+    <string name="proceed_to_checkout">Proceed to Checkout</string>
+    <string name="add_more">Add More</string>
+    <string name="submit_order">Submit Order</string>
+    <string name="create_order">Create Order</string>
+    <string name="table_number">Table Number</string>
+    <string name="room_number">Room Number</string>
+    <string name="notes">Notes</string>
+    <string name="order_location">Order Location</string>
+    <string name="restaurant">Restaurant</string>
+    <string name="room">Room</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="added_to_cart">%1$s added to cart</string>
+    <string name="close">Close</string>
+
+    <!-- Food Categories -->
+    <string-array name="food_categories">
+        <item>Breakfast</item>
+        <item>Starter</item>
+        <item>Main Course</item>
+        <item>Breads</item>
+        <item>Dessert</item>
+        <item>Drinks</item>
+        <item>Snacks</item>
+    </string-array>
+    
+    <!-- Language Options -->
+    <string-array name="languages">
+        <item>English</item>
+        <item>Hindi</item>
+        <item>Marathi</item>
+        <item>Spanish</item>
+        <item>French</item>
+    </string-array>
+    
+    <string-array name="language_codes">
+        <item>en</item>
+        <item>hi</item>
+        <item>mr</item>
+        <item>es</item>
+        <item>fr</item>
+    </string-array>
+    
+    <!-- Food Management -->
+    <string name="add_food_item">Add Food Item</string>
+    <string name="edit_food_item">Edit Food Item</string>
+    <string name="select_image">Select Image</string>
+    <string name="food_name">Food Name</string>
+    <string name="food_price">Price</string>
+    <string name="food_description">Description</string>
+    <string name="food_category">Category</string>
+    <string name="available">Available</string>
+    <string name="save">Save</string>
+    <string name="update">Update</string>
+    <string name="no_items_in_category">No items in this category</string>
+    <string name="loading">Loading...</string>
+    <string name="fill_required_fields">Please fill all required fields</string>
+    <string name="enter_valid_price">Please enter a valid price</string>
+    <string name="food_item_exists">A food item with this name already exists. Please use a different name.</string>
+    <string name="error_checking_duplicate">Error checking for duplicate food item: %1$s</string>
+    <string name="delete_food_item">Delete Food Item</string>
+    <string name="confirm_delete_food">Are you sure you want to delete %1$s?</string>
+    <string name="food_item_deleted">Item deleted successfully</string>
+    <string name="error_deleting_food_item">Error deleting item: %1$s</string>
+    <string name="food_item_added">Food item added successfully</string>
+    <string name="error_adding_food_item">Error adding food item: %1$s</string>
+    <string name="food_item_updated">Food item updated successfully</string>
+    <string name="error_updating_food_item">Error updating food item: %1$s</string>
+
+    <!-- Menu Management -->
+    <string name="price">Price</string>
+    <string name="category">Category</string>
+    <string name="description">Description</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="add_new_food_item">Add New Food Item</string>
+    <string name="no_food_items">No Food Items</string>
+    <string name="add_food_items_hint">Tap the + button to add food items to the menu</string>
+    <string name="food_image">Food Image</string>
+    <string name="delete">Delete</string>
+    <string name="menu_management">Menu Management</string>
+    <string name="change_image">Change Image</string>
+    <string name="settings">Settings</string>
+    
+    <!-- Predefined Food Items -->
+    <string name="add_predefined_food_items">Add Predefined Food Items</string>
+    <string name="add_predefined_confirmation">This will add 20 predefined food items to the menu. Do you want to continue?</string>
+    <string name="adding_items">Adding Items</string>
+    <string name="adding_items_wait">Please wait while we add the predefined food items...</string>
+    
+    <!-- Dashboard Cards -->
+    <string name="staff_management">Staff Management</string>
+    <string name="food_management">Menu Management</string>
+    <string name="room_management">Room Management</string>
+    <string name="view_reservation">View Reservation</string>
+    <string name="orders_checkout">Orders &amp; Checkout</string>
+    <string name="notice_management">Notice Management</string>
+    <string name="bill_management">Bill Management</string>
+    <string name="staff_attendance">Staff Attendance</string>
+    
+    <!-- Sample Fragment -->
+    <string name="sample_title">Sample Title</string>
+    <string name="sample_description">This is a sample description text that will be translated into different languages.</string>
+    <string name="sample_button">Click Me</string>
+
+    <!-- Languages and Localization -->
+    <string name="select_language">Select Language</string>
+    <string name="language_applied">Language has been changed</string>
+    <string name="english">English</string>
+    <string name="spanish">Spanish</string>
+    <string name="french">French</string>
+    <string name="marathi">Marathi</string>
+    <string name="hindi">Hindi</string>
+    <string name="system_language">System Language</string>
+
+    <!-- Staff Leave Management -->
+    <string name="submitting">Submitting...</string>
+    <string name="leave_management">Leave Management</string>
+    <string name="my_leave_applications">My Leave Applications</string>
+    <string name="apply_for_leave">Apply for Leave</string>
+    <string name="no_leave_applications">No leave applications yet</string>
+
+    <!-- Database Cleanup -->
+    <string name="menu_database_cleanup">Database Cleanup</string>
+    <string name="database_cleanup">Database Cleanup</string>
+    <string name="cleanup_description">This utility will remove all SQLite database files from your device and identify source code files that should be deleted to complete the migration to Firebase.</string>
+    <string name="start_cleanup">Start Cleanup</string>
+    <string name="cleanup_complete">Cleanup Complete</string>
+    <string name="cleanup_confirm_title">Confirm Database Cleanup</string>
+    <string name="cleanup_confirm_message">This will permanently remove all SQLite database files and identify database helper source code files that should be deleted. The app now uses Firebase exclusively for data storage. Do you want to proceed?</string>
+    <string name="cleanup_progress">Removing SQLite database files and identifying source files...</string>
+
+    <!-- Work Allocation -->
+    <string-array name="work_status_array">
+        <item>ASSIGNED</item>
+        <item>IN_PROGRESS</item>
+        <item>COMPLETED</item>
+        <item>CANCELLED</item>
+    </string-array>
+    
+    <string-array name="work_priority_array">
+        <item>LOW</item>
+        <item>MEDIUM</item>
+        <item>HIGH</item>
+        <item>URGENT</item>
+    </string-array>
+
+    <string name="updating_food_images">Updating Food Images</string>
+    <string name="please_wait">Please wait while we fetch unique images for each food item.</string>
+    <string name="progress_format">%1$d of %2$d completed</string>
+</resources>

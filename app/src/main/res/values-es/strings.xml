@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gestión Hotelera</string>
+
+    <!-- Navigation Drawer -->
+    <string name="navigation_drawer_open">Abrir panel de navegación</string>
+    <string name="navigation_drawer_close">Cerrar panel de navegación</string>
+
+    <!-- Dashboard -->
+    <string name="total_rooms">Habitaciones Totales</string>
+    <string name="occupied_rooms">Ocupadas</string>
+    <string name="available_rooms">Disponibles</string>
+    <string name="room_occupancy">Ocupación de Habitaciones</string>
+    <string name="today_activity">Actividad de Hoy</string>
+    <string name="check_ins">Entradas</string>
+    <string name="check_outs">Salidas</string>
+
+    <!-- Menu Items -->
+    <string name="menu_rooms">Gestión de Habitaciones</string>
+    <string name="menu_food">Alimentación e Inventario</string>
+    <string name="menu_staff">Gestión de Personal</string>
+    <string name="menu_finance">Resumen Financiero</string>
+    <string name="menu_guests">Información de Huéspedes</string>
+
+    <string name="no_rooms_available">No hay habitaciones disponibles</string>
+    <string name="pull_to_refresh">Desliza hacia abajo para actualizar</string>
+    <string name="empty_state_image">Ilustración de estado vacío</string>
+
+    <!-- Room Types -->
+    <string-array name="room_types">
+        <item>Habitación Individual</item>
+        <item>Habitación Doble</item>
+        <item>Habitación Deluxe</item>
+        <item>Suite</item>
+    </string-array>
+    
+    <!-- Theme Settings -->
+    <string name="theme_settings">Configuración de Tema</string>
+    <string name="system_default">Predeterminado del Sistema</string>
+    <string name="light_theme">Tema Claro</string>
+    <string name="dark_theme">Tema Oscuro</string>
+    <string name="auto_time">Auto (Hora del Día)</string>
+    <string name="theme_applied">El tema se aplicará inmediatamente</string>
+    <string name="apply">Aplicar</string>
+    <string name="cancel">Cancelar</string>
+    
+    <!-- Room Reservation -->
+    <string name="room_reservation">Reserva de Habitación</string>
+    <string name="guest_name">Nombre del Huésped</string>
+    <string name="phone_number">Número de Teléfono</string>
+    <string name="check_in_date">Fecha de Entrada</string>
+    <string name="check_out_date">Fecha de Salida</string>
+    <string name="make_reservation">Hacer Reserva</string>
+    <string name="view_reservations">Ver Reservas</string>
+    <string name="room_reservations">Reservas de Habitaciones</string>
+    <string name="search_reservations">Buscar reservas...</string>
+    
+    <!-- Language Settings -->
+    <string name="language_settings">Configuración de Idioma</string>
+    <string name="system_language">Idioma del Sistema</string>
+    <string name="english">Inglés</string>
+    <string name="spanish">Español</string>
+    <string name="french">Francés</string>
+    <string name="marathi">Maratí</string>
+    <string name="hindi">Hindi</string>
+    <string name="language_applied">El idioma se aplicará inmediatamente</string>
+    
+    <!-- Menu -->
+    <string name="menu_theme_settings">Configuración de Tema</string>
+    <string name="menu_language_settings">Configuración de Idioma</string>
+    <string name="menu_logout">Cerrar Sesión</string>
+    
+    <!-- Food Ordering -->
+    <string name="select_quantity">Seleccionar Cantidad</string>
+    <string name="add_to_order">Añadir al Pedido</string>
+    <string name="your_cart">Tu Carrito</string>
+    <string name="total">Total</string>
+    <string name="clear_cart">Vaciar Carrito</string>
+    <string name="proceed_to_checkout">Proceder al Pago</string>
+    <string name="add_more">Añadir Más</string>
+    <string name="submit_order">Enviar Pedido</string>
+    <string name="create_order">Crear Pedido</string>
+    <string name="table_number">Número de Mesa</string>
+    <string name="room_number">Número de Habitación</string>
+    <string name="notes">Notas</string>
+    <string name="order_location">Ubicación del Pedido</string>
+    <string name="restaurant">Restaurante</string>
+    <string name="room">Habitación</string>
+
+    <string name="menu_management">Gestión de Menú</string>
+    <string name="change_image">Cambiar Imagen</string>
+    <string name="settings">Configuración</string>
+    
+    <!-- Dashboard Cards -->
+    <string name="staff_management">Gestión de Personal</string>
+    <string name="food_management">Gestión de Alimentos</string>
+    <string name="view_reservation">Ver Reservas</string>
+    <string name="orders_checkout">Pedidos y Pago</string>
+    <string name="notice_management">Gestión de Avisos</string>
+    
+    <!-- Sample Fragment -->
+    <string name="sample_title">Título de Muestra</string>
+    <string name="sample_description">Este es un texto de descripción de muestra que será traducido a diferentes idiomas.</string>
+    <string name="sample_button">Haz Clic Aquí</string>
+</resources> 

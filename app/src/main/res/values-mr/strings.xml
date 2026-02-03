@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">हॉटेल व्यवस्थापन</string>
+
+    <!-- Navigation Drawer -->
+    <string name="navigation_drawer_open">नेव्हिगेशन ड्रॉवर उघडा</string>
+    <string name="navigation_drawer_close">नेव्हिगेशन ड्रॉवर बंद करा</string>
+
+    <!-- Dashboard -->
+    <string name="total_rooms">एकूण खोल्या</string>
+    <string name="occupied_rooms">व्यापलेल्या</string>
+    <string name="available_rooms">उपलब्ध</string>
+    <string name="room_occupancy">खोली व्यापण</string>
+    <string name="today_activity">आजची क्रियाकलाप</string>
+    <string name="check_ins">चेक-इन्स</string>
+    <string name="check_outs">चेक-आउट्स</string>
+
+    <!-- Menu Items -->
+    <string name="menu_rooms">खोली व्यवस्थापन</string>
+    <string name="menu_food">अन्न आणि इन्व्हेंटरी</string>
+    <string name="menu_staff">कर्मचारी व्यवस्थापन</string>
+    <string name="menu_finance">आर्थिक ओव्हरव्यू</string>
+    <string name="menu_guests">पाहुणे अंतर्दृष्टी</string>
+
+    <string name="no_rooms_available">कोणत्याही खोल्या उपलब्ध नाहीत</string>
+    <string name="pull_to_refresh">रीफ्रेश करण्यासाठी खाली ओढा</string>
+    <string name="empty_state_image">रिक्त स्थिती चित्रण</string>
+
+    <!-- Room Types -->
+    <string-array name="room_types">
+        <item>एकल खोली</item>
+        <item>डबल खोली</item>
+        <item>डीलक्स खोली</item>
+        <item>सुइट</item>
+    </string-array>
+    
+    <!-- Theme Settings -->
+    <string name="theme_settings">थीम सेटिंग्ज</string>
+    <string name="system_default">सिस्टम डीफॉल्ट</string>
+    <string name="light_theme">लाइट थीम</string>
+    <string name="dark_theme">डार्क थीम</string>
+    <string name="auto_time">ऑटो (दिवसाची वेळ)</string>
+    <string name="theme_applied">थीम लगेच लागू होईल</string>
+    <string name="apply">लागू करा</string>
+    <string name="cancel">रद्द करा</string>
+    
+    <!-- Room Reservation -->
+    <string name="room_reservation">खोली आरक्षण</string>
+    <string name="guest_name">पाहुण्याचे नाव</string>
+    <string name="phone_number">फोन नंबर</string>
+    <string name="check_in_date">चेक-इन तारीख</string>
+    <string name="check_out_date">चेक-आउट तारीख</string>
+    <string name="make_reservation">आरक्षण करा</string>
+    <string name="view_reservations">आरक्षणे पहा</string>
+    <string name="room_reservations">खोली आरक्षणे</string>
+    <string name="search_reservations">आरक्षणे शोधा...</string>
+    
+    <!-- Language Settings -->
+    <string name="language_settings">भाषा सेटिंग्ज</string>
+    <string name="system_language">सिस्टम भाषा</string>
+    <string name="english">इंग्रजी</string>
+    <string name="spanish">स्पॅनिश</string>
+    <string name="french">फ्रेंच</string>
+    <string name="marathi">मराठी</string>
+    <string name="hindi">हिंदी</string>
+    <string name="language_applied">अॅप पुन्हा सुरू झाल्यावर भाषा लागू होईल</string>
+    
+    <!-- Menu -->
+    <string name="menu_theme_settings">थीम सेटिंग्ज</string>
+    <string name="menu_language_settings">भाषा सेटिंग्ज</string>
+    <string name="menu_logout">लॉगआउट</string>
+    
+    <!-- Food Ordering -->
+    <string name="select_quantity">प्रमाण निवडा</string>
+    <string name="add_to_order">ऑर्डरमध्ये जोडा</string>
+    <string name="your_cart">तुमची कार्ट</string>
+    <string name="total">एकूण</string>
+    <string name="clear_cart">कार्ट रिकामी करा</string>
+    <string name="proceed_to_checkout">चेकआउट करा</string>
+    <string name="add_more">अधिक जोडा</string>
+    <string name="submit_order">ऑर्डर सबमिट करा</string>
+    <string name="create_order">ऑर्डर तयार करा</string>
+    <string name="table_number">टेबल नंबर</string>
+    <string name="room_number">खोली क्रमांक</string>
+    <string name="notes">नोट्स</string>
+    <string name="order_location">ऑर्डर ठिकाण</string>
+    <string name="restaurant">रेस्टॉरंट</string>
+    <string name="room">खोली</string>
+    <string name="menu_management">मेनू व्यवस्थापन</string>
+    <string name="change_image">प्रतिमा बदला</string>
+    <string name="settings">सेटिंग्ज</string>
+</resources> 

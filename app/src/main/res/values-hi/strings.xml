@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">होटल प्रबंधन</string>
+
+    <!-- Navigation Drawer -->
+    <string name="navigation_drawer_open">नेविगेशन ड्रॉवर खोलें</string>
+    <string name="navigation_drawer_close">नेविगेशन ड्रॉवर बंद करें</string>
+
+    <!-- Dashboard -->
+    <string name="total_rooms">कुल कमरे</string>
+    <string name="occupied_rooms">कब्जा किए हुए</string>
+    <string name="available_rooms">उपलब्ध</string>
+    <string name="room_occupancy">कमरा कब्जा</string>
+    <string name="today_activity">आज की गतिविधि</string>
+    <string name="check_ins">चेक-इन</string>
+    <string name="check_outs">चेक-आउट</string>
+
+    <!-- Menu Items -->
+    <string name="menu_rooms">कमरा प्रबंधन</string>
+    <string name="menu_food">खाद्य और इन्वेंटरी</string>
+    <string name="menu_staff">कर्मचारी प्रबंधन</string>
+    <string name="menu_finance">वित्तीय अवलोकन</string>
+    <string name="menu_guests">अतिथि अंतर्दृष्टि</string>
+
+    <string name="no_rooms_available">कोई कमरा उपलब्ध नहीं है</string>
+    <string name="pull_to_refresh">रीफ्रेश करने के लिए नीचे खींचें</string>
+    <string name="empty_state_image">खाली स्थिति चित्रण</string>
+
+    <!-- Room Types -->
+    <string-array name="room_types">
+        <item>सिंगल रूम</item>
+        <item>डबल रूम</item>
+        <item>डीलक्स रूम</item>
+        <item>सूट</item>
+    </string-array>
+    
+    <!-- Theme Settings -->
+    <string name="theme_settings">थीम सेटिंग्स</string>
+    <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="light_theme">लाइट थीम</string>
+    <string name="dark_theme">डार्क थीम</string>
+    <string name="auto_time">ऑटो (दिन का समय)</string>
+    <string name="theme_applied">थीम तुरंत लागू हो जाएगी</string>
+    <string name="apply">लागू करें</string>
+    <string name="cancel">रद्द करें</string>
+    
+    <!-- Room Reservation -->
+    <string name="room_reservation">कमरा आरक्षण</string>
+    <string name="guest_name">अतिथि का नाम</string>
+    <string name="phone_number">फोन नंबर</string>
+    <string name="check_in_date">चेक-इन तिथि</string>
+    <string name="check_out_date">चेक-आउट तिथि</string>
+    <string name="make_reservation">आरक्षण करें</string>
+    <string name="view_reservations">आरक्षण देखें</string>
+    <string name="room_reservations">कमरा आरक्षण</string>
+    <string name="search_reservations">आरक्षण खोजें...</string>
+    
+    <!-- Language Settings -->
+    <string name="language_settings">भाषा सेटिंग्स</string>
+    <string name="system_language">सिस्टम भाषा</string>
+    <string name="english">अंग्रेज़ी</string>
+    <string name="spanish">स्पेनिश</string>
+    <string name="french">फ्रेंच</string>
+    <string name="marathi">मराठी</string>
+    <string name="hindi">हिंदी</string>
+    <string name="language_applied">ऐप पुनः आरंभ होने पर भाषा लागू होगी</string>
+    
+    <!-- Menu -->
+    <string name="menu_theme_settings">थीम सेटिंग्स</string>
+    <string name="menu_language_settings">भाषा सेटिंग्स</string>
+    <string name="menu_logout">लॉगआउट</string>
+    
+    <!-- Food Ordering -->
+    <string name="select_quantity">मात्रा चुनें</string>
+    <string name="add_to_order">ऑर्डर में जोड़ें</string>
+    <string name="your_cart">आपका कार्ट</string>
+    <string name="total">कुल</string>
+    <string name="clear_cart">कार्ट खाली करें</string>
+    <string name="proceed_to_checkout">चेकआउट करें</string>
+    <string name="add_more">और जोड़ें</string>
+    <string name="submit_order">ऑर्डर सबमिट करें</string>
+    <string name="create_order">ऑर्डर बनाएं</string>
+    <string name="table_number">टेबल नंबर</string>
+    <string name="room_number">कमरा नंबर</string>
+    <string name="notes">नोट्स</string>
+    <string name="order_location">ऑर्डर स्थान</string>
+    <string name="restaurant">रेस्टोरेंट</string>
+    <string name="room">कमरा</string>
+    <string name="menu_management">मेनू प्रबंधन</string>
+    <string name="change_image">छवि बदलें</string>
+    <string name="settings">सेटिंग्स</string>
+</resources> 

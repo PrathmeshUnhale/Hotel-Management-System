@@ -1,0 +1,181 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)
+}
+
+android {
+    namespace 'com.example.hotelmanagement'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.hotelmanagement"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Add this to avoid multidex issues with large number of methods
+        multiDexEnabled true
+        
+        // Enable resource optimization
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    buildTypes {
+        release {
+            // Enable minification for better performance
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        
+        debug {
+            // Enable minification in debug for testing
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            // Enable better debug output
+            testCoverageEnabled false
+        }
+    }
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    
+    // Enable resource optimization for vector drawables
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+    
+    // Avoid resource processing for specific resources
+    aaptOptions {
+        cruncherEnabled = false
+    }
+    
+    // Disable PNG crunching in debug builds to speed up build time
+    aaptOptions {
+        cruncherEnabled = false
+    }
+    
+    // Optimize Gradle builds
+    dexOptions {
+        javaMaxHeapSize "4g"
+        preDexLibraries true
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    jcenter() // Needed for PDF viewer library
+    maven { url "https://jitpack.io" }
+}
+
+// Fix for Kotlin dependency conflicts
+configurations.all {
+    resolutionStrategy {
+        // Force all Kotlin dependencies to use the same version
+        force "org.jetbrains.kotlin:kotlin-stdlib:1.8.22"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22"
+        
+        // Force compatible versions for navigation components
+        force "androidx.navigation:navigation-common:2.7.4"
+        force "androidx.navigation:navigation-fragment:2.7.4" 
+        force "androidx.navigation:navigation-ui:2.7.4"
+        
+        // Force compatible versions for core libraries
+        force "androidx.core:core:1.12.0"
+        force "androidx.core:core-ktx:1.12.0"
+        
+        // Force all firebase libraries to use compatible versions
+        force "com.google.firebase:firebase-firestore:24.9.1"
+        force "com.google.firebase:firebase-storage:20.3.0"
+        force "com.google.firebase:firebase-auth:22.3.0"
+        force "com.google.firebase:firebase-database:20.3.0"
+        
+        // Exclude older versions that cause conflicts
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
+}
+
+dependencies {
+    // AndroidX dependencies
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.recyclerview:recyclerview-selection:1.1.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.activity:activity:1.8.0'
+    
+    // Add multidex support
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // Navigation Component
+    implementation 'androidx.navigation:navigation-common:2.7.4'
+    implementation 'androidx.navigation:navigation-fragment:2.7.4'
+    implementation 'androidx.navigation:navigation-ui:2.7.4'
+
+    // Material Design
+    implementation 'com.google.android.material:material:1.9.0'
+    
+    // FlexboxLayout for dynamic button layouts
+    implementation 'com.google.android.flexbox:flexbox:3.0.0'
+
+    // Charts
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+    
+    // Date picker
+    implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
+    
+    // Image loading with Glide
+    implementation 'com.github.bumptech.glide:glide:4.15.1'
+    implementation libs.room.runtime
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.15.1'
+    implementation 'com.github.bumptech.glide:okhttp3-integration:4.15.1'
+    
+    // Volley for network requests
+    implementation 'com.android.volley:volley:1.2.1'
+    
+    // Firebase dependencies - use fixed versions
+    implementation 'com.google.firebase:firebase-firestore:24.9.1'
+    implementation 'com.google.firebase:firebase-database:20.3.0'
+    implementation 'com.google.firebase:firebase-analytics:21.5.0'
+    implementation 'com.google.firebase:firebase-auth:22.3.0'
+    implementation 'com.google.firebase:firebase-storage:20.3.0'
+    
+    // Gson for JSON parsing
+    implementation 'com.google.code.gson:gson:2.10.1'
+    
+    // File provider for sharing PDFs
+    implementation 'androidx.core:core:1.12.0'
+    
+    // For bitmap conversion to PDF
+    implementation 'androidx.print:print:1.0.0'
+    
+    // PDF Generation library
+    implementation 'com.itextpdf:itext7-core:7.1.15'
+    
+    // CSV handling libraries
+    implementation 'org.apache.commons:commons-csv:1.9.0'
+    // Remove OpenCSV to avoid conflicts
+    // implementation 'com.opencsv:opencsv:5.7.1'
+    
+    // For exporting files to external storage
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+    
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    annotationProcessor libs.room.compiler
+}

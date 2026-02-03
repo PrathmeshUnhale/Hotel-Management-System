@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="reservation_statuses">
+        <item>CONFIRMED</item>
+        <item>CHECKED_IN</item>
+        <item>CHECKED_OUT</item>
+        <item>CANCELLED</item>
+    </string-array>
+
+    <string-array name="legacy_work_status_array">
+        <item>PENDING</item>
+        <item>IN_PROGRESS</item>
+        <item>COMPLETED</item>
+        <item>CANCELLED</item>
+    </string-array>
+
+    <string-array name="leave_types">
+        <item>Sick Leave</item>
+        <item>Casual Leave</item>
+        <item>Annual Leave</item>
+        <item>Unpaid Leave</item>
+        <item>Maternity/Paternity Leave</item>
+        <item>Bereavement Leave</item>
+        <item>Compensatory Leave</item>
+    </string-array>
+
+    <string-array name="leave_types_values">
+        <item>SICK</item>
+        <item>CASUAL</item>
+        <item>ANNUAL</item>
+        <item>UNPAID</item>
+        <item>MATERNITY</item>
+        <item>BEREAVEMENT</item>
+        <item>COMPENSATORY</item>
+    </string-array>
+    
+    <string-array name="notice_types">
+        <item>Holiday</item>
+        <item>Promotion</item>
+        <item>Event</item>
+        <item>Announcement</item>
+        <item>Other</item>
+    </string-array>
+    
+    <string-array name="notice_types_values">
+        <item>HOLIDAY</item>
+        <item>PROMOTION</item>
+        <item>EVENT</item>
+        <item>ANNOUNCEMENT</item>
+        <item>OTHER</item>
+    </string-array>
+    
+    <string-array name="payment_methods">
+        <item>Cash</item>
+        <item>Card</item>
+        <item>Online</item>
+    </string-array>
+</resources> 

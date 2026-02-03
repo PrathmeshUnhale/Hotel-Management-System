@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_rooms"
+            android:icon="@drawable/ic_room"
+            android:title="@string/menu_rooms" />
+        <item
+            android:id="@+id/nav_food"
+            android:icon="@drawable/ic_food"
+            android:title="Food &amp; Inventory Management" />
+        <item
+            android:id="@+id/nav_staff"
+            android:icon="@drawable/ic_staff"
+            android:title="@string/menu_staff" />
+        <item
+            android:id="@+id/nav_guests"
+            android:icon="@drawable/ic_guests"
+            android:title="@string/menu_guests" />
+    </group>
+</menu> 

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Period text view shows the date range -->
+    <TextView
+        android:id="@+id/tvDialogPeriod"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Period: Loading..."
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Chart for transaction growth display -->
+    <com.github.mikephil.charting.charts.LineChart
+        android:id="@+id/lineChartDialog"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_marginBottom="16dp" />
+    
+    <!-- Summary text view shows stats -->
+    <TextView
+        android:id="@+id/tvDialogSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:layout_marginBottom="8dp" />
+
+</LinearLayout> 
